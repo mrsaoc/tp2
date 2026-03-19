@@ -1,0 +1,36 @@
+package com.example.tp201
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val editCelsius = findViewById<EditText>(R.id.editCelsius)
+        val btnConverter = findViewById<Button>(R.id.btnConverter)
+        val textResultado = findViewById<TextView>(R.id.textResultado)
+
+        btnConverter.setOnClickListener {
+            val celsiusInput = editCelsius.text.toString()
+
+            if (celsiusInput.isNotBlank()) {
+                val celsius = celsiusInput.toDoubleOrNull()
+
+                if (celsius != null) {
+                    val fahrenheit = (celsius * 9 / 5) + 32
+                    textResultado.text = "Resultado: $fahrenheit °F"
+                } else {
+                    textResultado.text = "Erro: Insira um número válido."
+                }
+            } else {
+                textResultado.text = "Por favor, digite uma temperatura."
+            }
+        }
+    }
+}
